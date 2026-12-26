@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14251f">
+<title>Fragrance Book</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#17231e;--muted:#68756e;--accent:#176b4b;--line:#e1e9e4;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",sans-serif}
+header{background:#14251f;color:#fff;padding:20px 16px 16px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#c7d8ce;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 13px;border-radius:12px;font-weight:700}
+.tabs button.active{background:var(--accent);color:white;border-color:var(--accent)}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card,.formbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.stat small{color:var(--muted);display:block}.stat strong{font-size:21px;display:block;margin-top:5px;direction:ltr;text-align:right}
+h2{font-size:18px;margin:3px 0 12px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5e0d9;border-radius:11px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+button.primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;width:100%;margin-top:13px}
+button.danger{background:#fff1f0;color:var(--red);border:1px solid #ffd3cf;border-radius:9px;padding:7px 10px}
+button.secondary{background:#eef5f0;color:var(--accent);border:1px solid #d7e8dd;border-radius:10px;padding:10px;font:inherit}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}
+.itemtop{display:flex;justify-content:space-between;gap:8px}.item b{font-size:15px}.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.amount{direction:ltr;display:inline-block;font-weight:700}
+.pill{font-size:11px;background:#fff3d8;color:#805600;padding:3px 8px;border-radius:20px}
+.empty{text-align:center;color:var(--muted);padding:22px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{flex:1;min-width:120px}
+.note{font-size:12px;color:var(--muted);line-height:1.8}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<header><h1>Fragrance Book</h1><p>آپ کے پرفیوم بزنس کا آسان حساب کتاب</p></header>
+<main>
+<div class="tabs">
+<button class="active" data-tab="home">خلاصہ</button>
+<button data-tab="sale">نئی سیل</button>
+<button data-tab="history">سیل ریکارڈ</button>
+<button data-tab="credit">ادھار</button>
+<button data-tab="expense">اخراجات</button>
+<button data-tab="settings">بیک اپ</button>
+</div>
+
+<section id="home" class="panel active">
+<div class="grid">
+<div class="card stat"><small>کل سیل</small><strong id="s-sales">Rs 0</strong></div>
+<div class="card stat"><small>وصول شدہ رقم</small><strong id="s-paid">Rs 0</strong></div>
+<div class="card stat"><small>کل لاگت</small><strong id="s-cost">Rs 0</strong></div>
+<div class="card stat"><small>مجموعی منافع</small><strong id="s-profit">Rs 0</strong></div>
+<div class="card stat"><small>باقی ادھار</small><strong id="s-due">Rs 0</strong></div>
+<div class="card stat"><small>اخراجات</small><strong id="s-exp">Rs 0</strong></div>
+<div class="card stat"><small>وصول شدہ منافع*</small><strong id="s-real">Rs 0</strong></div>
+<div class="card stat"><small>خالص منافع (سیل کی بنیاد پر)</small><strong id="s-net">Rs 0</strong></div>
+</div>
+<p class="note">* وصول شدہ منافع جزوی ادائیگی کے تناسب سے دکھایا گیا ہے۔ خالص منافع = مجموعی منافع − درج شدہ اخراجات۔ ادھار کی سیل بھی منافع میں شمار ہے، مگر وصول شدہ رقم میں نہیں۔</p>
+</section>
+
+<section id="sale" class="panel">
+<div class="formbox">
+<h2>نئی پرفیوم سیل درج کریں</h2>
+<label>تاریخ</label><input id="sale-date" type="date">
+<label>پرفیوم کا نام</label><input id="perfume" placeholder="مثلاً Sauvage">
+<label>کس کو دیا؟ (گاہک کا نام)</label><input id="customer" placeholder="گاہک کا نام">
+<div class="row">
+<div><label>تعداد</label><input id="qty" type="number" min="1" value="1"></div>
+<div><label>فی عدد لاگت (روپے)</label><input id="cost" type="number" min="0" placeholder="800"></div>
+</div>
+<div class="row">
+<div><label>فی عدد سیل قیمت (روپے)</label><input id="price" type="number" min="0" placeholder="1500"></div>
+<div><label>ابھی وصول رقم (روپے)</label><input id="received" type="number" min="0" placeholder="0"></div>
+</div>
+<label>نوٹ (اختیاری)</label><textarea id="sale-note" rows="2" placeholder="کوئی اضافی بات"></textarea>
+<div class="card" style="margin:12px 0 0;background:#f5faf6">
+<div class="row"><span class="muted">کل سیل</span><b id="preview-sales">Rs 0</b></div>
+<div class="row"><span class="muted">کل لاگت</span><b id="preview-cost">Rs 0</b></div>
+<div class="row"><span class="muted">منافع</span><b id="preview-profit">Rs 0</b></div>
+<div class="row"><span class="muted">باقی ادھار</span><b id="preview-due">Rs 0</b></div>
+</div>
+<button class="primary" id="save-sale">سیل محفوظ کریں</button>
+</div>
+</section>
+
+<section id="history" class="panel">
+<div class="formbox"><h2>تمام سیلز</h2><input id="search" placeholder="پرفیوم یا گاہک تلاش کریں..."><div id="sales-list"></div></div>
+</section>
+
+<section id="credit" class="panel">
+<div class="formbox"><h2>ادھار کی تفصیل</h2><div id="credit-list"></div></div>
+<div class="formbox"><h2>ادھار کی رقم وصول کریں</h2>
+<label>سیل منتخب کریں</label><select id="payment-sale"></select>
+<label>وصول شدہ رقم</label><input id="payment-amount" type="number" min="1" placeholder="رقم درج کریں">
+<button class="primary" id="add-payment">وصولی محفوظ کریں</button>
+</div>
+</section>
+
+<section id="expense" class="panel">
+<div class="formbox"><h2>نیا خرچہ درج کریں</h2>
+<label>تاریخ</label><input id="expense-date" type="date">
+<label>خرچے کی تفصیل</label><input id="expense-name" placeholder="مثلاً پیکنگ، ڈیلیوری">
+<label>رقم (روپے)</label><input id="expense-amount" type="number" min="1" placeholder="500">
+<button class="primary" id="save-expense">خرچہ محفوظ کریں</button>
+</div>
+<div class="formbox"><h2>اخراجات کا ریکارڈ</h2><div id="expense-list"></div></div>
+</section>
+
+<section id="settings" class="panel">
+<div class="formbox"><h2>ڈیٹا بیک اپ</h2><p class="note">اپنا ریکارڈ محفوظ رکھنے کے لیے وقتاً فوقتاً بیک اپ ڈاؤن لوڈ کریں۔ نیا موبائل لینے یا براؤزر کا ڈیٹا صاف کرنے سے پہلے بیک اپ ضرور بنائیں۔</p>
+<div class="tools"><button class="secondary" id="export">بیک اپ ڈاؤن لوڈ کریں</button><button class="secondary" id="csv">سیلز Excel/CSV میں</button></div>
+<label>پرانا بیک اپ واپس لائیں (JSON فائل)</label><input type="file" id="import-file" accept=".json,application/json">
+<button class="primary" id="import">بیک اپ بحال کریں</button>
+<p class="note">ڈیٹا اسی موبائل اور اسی براؤزر میں محفوظ رہتا ہے۔ اسے کسی آن لائن اکاؤنٹ میں خودکار طور پر محفوظ نہیں کیا جاتا۔</p>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+let db=JSON.parse(localStorage.getItem('fragranceBookData')||'{"sales":[],"expenses":[]}');
+function save(){localStorage.setItem('fragranceBookData',JSON.stringify(db));render()}
+function n(v){return Math.max(0,Number(v)||0)}
+function money(v){return 'Rs '+Math.round(v).toLocaleString('en-PK')}
+function totals(s){let sales=s.qty*s.price,cost=s.qty*s.cost,profit=sales-cost,due=sales-s.received;return {sales,cost,profit,due,real: sales?profit*Math.min(s.received,sales)/sales:0}}
+function render(){
+ let t=db.sales.reduce((a,s)=>{let x=totals(s);a.sales+=x.sales;a.cost+=x.cost;a.paid+=s.received;a.profit+=x.profit;a.due+=x.due;a.real+=x.real;return a},{sales:0,cost:0,paid:0,profit:0,due:0,real:0});
+ let exp=db.expenses.reduce((a,e)=>a+e.amount,0);
+ $('s-sales').textContent=money(t.sales);$('s-paid').textContent=money(t.paid);$('s-cost').textContent=money(t.cost);$('s-profit').textContent=money(t.profit);$('s-due').textContent=money(t.due);$('s-exp').textContent=money(exp);$('s-real').textContent=money(t.real);$('s-net').textContent=money(t.profit-exp);
+ let q=($('search').value||'').toLowerCase();
+ $('sales-list').innerHTML=db.sales.slice().reverse().filter(s=>(s.perfume+' '+s.customer).toLowerCase().includes(q)).map(s=>{let x=totals(s);return `<div class="item"><div class="itemtop"><b>${esc(s.perfume)} × ${s.qty}</b><span class="amount">${money(x.sales)}</span></div><div class="muted">${s.date} · گاہک: ${esc(s.customer||'نام درج نہیں')}<br>لاگت: ${money(x.cost)} · منافع: ${money(x.profit)}<br>وصول: ${money(s.received)} · بقایا: ${money(x.due)} ${x.due>0?'<span class="pill">ادھار باقی</span>':'<span class="pill">ادا شدہ</span>'}</div><div class="tools"><button class="secondary" onclick="editSale('${s.id}')">ترمیم</button><button class="danger" onclick="delSale('${s.id}')">حذف</button></div></div>`}).join('')||'<div class="empty">ابھی کوئی سیل درج نہیں</div>';
+ $('credit-list').innerHTML=db.sales.filter(s=>totals(s).due>0).map(s=>{let x=totals(s);return `<div class="item"><b>${esc(s.customer||'نام درج نہیں')} — ${esc(s.perfume)}</b><div class="muted">${s.date} · کل: ${money(x.sales)} · وصول: ${money(s.received)}<br><b>باقی: ${money(x.due)}</b></div></div>`}).join('')||'<div class="empty">کوئی ادھار باقی نہیں</div>';
+ $('payment-sale').innerHTML=db.sales.filter(s=>totals(s).due>0).map(s=>`<option value="${s.id}">${esc(s.customer||'گاہک')} — ${esc(s.perfume)} — باقی ${money(totals(s).due)}</option>`).join('')||'<option value="">کوئی بقایا نہیں</option>';
+ $('expense-list').innerHTML=db.expenses.slice().reverse().map(e=>`<div class="item"><div class="itemtop"><b>${esc(e.name)}</b><span class="amount">${money(e.amount)}</span></div><div class="muted">${e.date}</div><button class="danger" onclick="delExpense('${e.id}')">حذف</button></div>`).join('')||'<div class="empty">ابھی کوئی خرچہ درج نہیں</div>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function preview(){let qty=Math.max(1,n($('qty').value)),cost=n($('cost').value)*qty, sales=n($('price').value)*qty, rec=n($('received').value);$('preview-sales').textContent=money(sales);$('preview-cost').textContent=money(cost);$('preview-profit').textContent=money(sales-cost);$('preview-due').textContent=money(Math.max(0,sales-rec))}
+['qty','cost','price','received'].forEach(id=>$(id).addEventListener('input',preview));
+$('sale-date').value=today();$('expense-date').value=today();
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()});
+$('save-sale').onclick=()=>{let qty=Math.max(1,n($('qty').value)),cost=n($('cost').value),price=n($('price').value),received=n($('received').value);if(!$('perfume').value.trim()||price<=0){alert('پرفیوم کا نام اور درست سیل قیمت درج کریں۔');return}if(received>qty*price){alert('وصول شدہ رقم کل سیل سے زیادہ نہیں ہو سکتی۔');return}db.sales.push({id:Date.now().toString(),date:$('sale-date').value||today(),perfume:$('perfume').value.trim(),customer:$('customer').value.trim(),qty,cost,price,received,note:$('sale-note').value});['perfume','customer','cost','price','received','sale-note'].forEach(id=>$(id).value='');$('qty').value=1;$('sale-date').value=today();preview();save();alert('سیل محفوظ ہو گئی۔')};
+window.delSale=id=>{if(confirm('کیا یہ سیل اور اس کا حساب حذف کرنا چاہتے ہیں؟')){db.sales=db.sales.filter(s=>s.id!==id);save()}};
+window.editSale=id=>{let s=db.sales.find(x=>x.id===id);if(!s)return;let p=prompt('نئی سیل قیمت فی عدد درج کریں:',s.price);if(p===null)return;let c=prompt('نئی لاگت فی عدد درج کریں:',s.cost);if(c===null)return;let r=prompt('اب تک وصول شدہ کل رقم درج کریں:',s.received);if(r===null)return;if(n(r)>s.qty*n(p)){alert('وصولی کل سیل سے زیادہ نہیں ہو سکتی۔');return}s.price=n(p);s.cost=n(c);s.received=n(r);save()};
+$('search').oninput=render;
+$('add-payment').onclick=()=>{let s=db.sales.find(x=>x.id===$('payment-sale').value),v=n($('payment-amount').value);if(!s||v<=0){alert('سیل منتخب کریں اور رقم درج کریں۔');return}let due=totals(s).due;if(v>due){alert('یہ رقم بقایا رقم سے زیادہ ہے۔');return}s.received+=v;$('payment-amount').value='';save();alert('وصولی محفوظ ہو گئی۔')};
+$('save-expense').onclick=()=>{let name=$('expense-name').value.trim(),amount=n($('expense-amount').value);if(!name||amount<=0){alert('خرچے کی تفصیل اور رقم درج کریں۔');return}db.expenses.push({id:Date.now().toString(),date:$('expense-date').value||today(),name,amount});$('expense-name').value='';$('expense-amount').value='';save()};
+window.delExpense=id=>{if(confirm('یہ خرچہ حذف کریں؟')){db.expenses=db.expenses.filter(e=>e.id!==id);save()}};
+$('export').onclick=()=>download('fragrance-book-backup.json',JSON.stringify(db,null,2),'application/json');
+$('csv').onclick=()=>{let rows=[['Date','Perfume','Customer','Qty','Unit Cost','Unit Price','Total Sale','Total Cost','Profit','Received','Due'],...db.sales.map(s=>{let t=totals(s);return [s.date,s.perfume,s.customer,s.qty,s.cost,s.price,t.sales,t.cost,t.profit,s.received,t.due]})];download('fragrance-book-sales.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('import').onclick=()=>{let f=$('import-file').files[0];if(!f){alert('پہلے بیک اپ فائل منتخب کریں۔');return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.sales)||!Array.isArray(d.expenses))throw 0;if(confirm('موجودہ ریکارڈ کی جگہ بیک اپ کا ریکارڈ بحال کریں؟')){db=d;save();alert('بیک اپ بحال ہو گیا۔')}}catch(e){alert('یہ درست بیک اپ فائل نہیں ہے۔')}};r.readAsText(f)};
+render();preview();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => console.log('Offline setup:', err));
+  });
+}
+</script>
+</body></html>
