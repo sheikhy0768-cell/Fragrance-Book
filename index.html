@@ -1,170 +1,110 @@
 <!doctype html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14251f">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b32">
+<meta name="description" content="Personal perfume business sales, profit and credit book.">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Fragrance Book</title>
 <style>
-:root{--bg:#f3f6f4;--card:#fff;--ink:#17231e;--muted:#68756e;--accent:#176b4b;--line:#e1e9e4;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",sans-serif}
-header{background:#14251f;color:#fff;padding:20px 16px 16px;border-radius:0 0 22px 22px}
-header h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#c7d8ce;font-size:13px}
-main{max-width:760px;margin:auto;padding:14px}
-.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}
-.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 13px;border-radius:12px;font-weight:700}
-.tabs button.active{background:var(--accent);color:white;border-color:var(--accent)}
-.panel{display:none}.panel.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card,.formbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.stat small{color:var(--muted);display:block}.stat strong{font-size:21px;display:block;margin-top:5px;direction:ltr;text-align:right}
-h2{font-size:18px;margin:3px 0 12px}
-label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d5e0d9;border-radius:11px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
-button.primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;width:100%;margin-top:13px}
-button.danger{background:#fff1f0;color:var(--red);border:1px solid #ffd3cf;border-radius:9px;padding:7px 10px}
-button.secondary{background:#eef5f0;color:var(--accent);border:1px solid #d7e8dd;border-radius:10px;padding:10px;font:inherit}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}
-.itemtop{display:flex;justify-content:space-between;gap:8px}.item b{font-size:15px}.muted{color:var(--muted);font-size:12px;line-height:1.7}
-.amount{direction:ltr;display:inline-block;font-weight:700}
-.pill{font-size:11px;background:#fff3d8;color:#805600;padding:3px 8px;border-radius:20px}
-.empty{text-align:center;color:var(--muted);padding:22px}
-.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{flex:1;min-width:120px}
-.note{font-size:12px;color:var(--muted);line-height:1.8}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root{--bg:#f4f6fa;--surface:#fff;--navy:#101b32;--navy2:#1b2b4b;--blue:#315efb;--blue2:#eaf0ff;--text:#182235;--muted:#77839a;--line:#e7ebf2;--green:#14804a;--red:#c23b45;--amber:#a56808;--shadow:0 8px 26px rgba(16,27,50,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1100px;margin:auto;padding:18px}.top{background:linear-gradient(125deg,#101b32,#213b69);color:#fff;border-radius:22px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#d9b46b,#fff0c9);display:grid;place-items:center;color:#17233d;font-size:22px;font-weight:900}.top h1{margin:0;font-size:22px;letter-spacing:.2px}.top p{margin:4px 0 0;color:#c6d2e8;font-size:12px}.topTag{border:1px solid #ffffff35;border-radius:999px;padding:7px 11px;color:#dce7fb;font-size:11px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:15px}.stat .label{font-size:11px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.55px}.stat strong{display:block;font-size:22px;margin-top:7px;letter-spacing:-.4px}.stat small{color:var(--muted);font-size:11px}.green{color:var(--green)}.blue{color:var(--blue)}.red{color:var(--red)}
+.nav{display:flex;gap:7px;overflow:auto;padding:5px 0 13px}.nav button{border:1px solid var(--line);background:#fff;color:#56627a;padding:10px 15px;border-radius:11px;white-space:nowrap;font-weight:650;font-size:12px}.nav button.active{background:var(--navy);border-color:var(--navy);color:white}
+.panel{padding:18px;margin-bottom:14px}.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h2{font-size:16px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:11px;font-weight:700;color:#68748a;margin:0 0 6px}.field input,.field select{width:100%;border:1px solid #dce2ec;background:#fff;padding:11px 12px;border-radius:10px;outline:none;color:var(--text);min-height:42px}.field input:focus,.field select:focus{border-color:#8ca5ff;box-shadow:0 0 0 3px #315efb18}.wide{grid-column:1/-1}.calc{display:flex;gap:20px;flex-wrap:wrap;background:#f5f7fc;border:1px solid var(--line);padding:12px 14px;border-radius:12px}.calc span{color:var(--muted);font-size:11px}.calc b{display:block;font-size:15px;margin-top:3px;color:var(--text)}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;font-size:12px}.primary{background:var(--blue);color:white}.soft{background:#eef2f8;color:#43516b}.danger{background:#fff0f0;color:var(--red)}.btnRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btnRow .primary{min-width:150px}.hidden{display:none!important}
+.list{display:grid;gap:9px}.record{border:1px solid var(--line);border-radius:13px;padding:13px}.recordTop{display:flex;justify-content:space-between;gap:10px}.recordTitle{font-weight:750}.recordMeta{color:var(--muted);font-size:11px;margin-top:4px}.recordNumbers{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:11px}.recordNumbers span{color:var(--muted)}.recordNumbers b{color:var(--text);margin-left:4px}.recordActions{display:flex;gap:6px;align-items:flex-start}.recordActions button{padding:7px 9px;font-size:10px}.empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:12px}.pill{font-size:10px;border-radius:999px;padding:4px 8px;background:#edf2ff;color:#3152bf;font-weight:700}
+.tableWrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:500px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:11px}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.foot{text-align:center;color:#9aa4b5;font-size:10px;padding:14px}
+@media(max-width:700px){.shell{padding:12px}.top{padding:18px;border-radius:17px}.top h1{font-size:19px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.panel{padding:14px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.recordTop{display:block}.recordActions{margin-top:9px}.topTag{display:none}}
 </style>
-
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
-<header><h1>Fragrance Book</h1><p>آپ کے پرفیوم بزنس کا آسان حساب کتاب</p></header>
-<main>
-<div class="tabs">
-<button class="active" data-tab="home">خلاصہ</button>
-<button data-tab="sale">نئی سیل</button>
-<button data-tab="history">سیل ریکارڈ</button>
-<button data-tab="credit">ادھار</button>
-<button data-tab="expense">اخراجات</button>
-<button data-tab="settings">بیک اپ</button>
-</div>
-
-<section id="home" class="panel active">
-<div class="grid">
-<div class="card stat"><small>کل سیل</small><strong id="s-sales">Rs 0</strong></div>
-<div class="card stat"><small>وصول شدہ رقم</small><strong id="s-paid">Rs 0</strong></div>
-<div class="card stat"><small>کل لاگت</small><strong id="s-cost">Rs 0</strong></div>
-<div class="card stat"><small>مجموعی منافع</small><strong id="s-profit">Rs 0</strong></div>
-<div class="card stat"><small>باقی ادھار</small><strong id="s-due">Rs 0</strong></div>
-<div class="card stat"><small>اخراجات</small><strong id="s-exp">Rs 0</strong></div>
-<div class="card stat"><small>وصول شدہ منافع*</small><strong id="s-real">Rs 0</strong></div>
-<div class="card stat"><small>خالص منافع (سیل کی بنیاد پر)</small><strong id="s-net">Rs 0</strong></div>
-</div>
-<p class="note">* وصول شدہ منافع جزوی ادائیگی کے تناسب سے دکھایا گیا ہے۔ خالص منافع = مجموعی منافع − درج شدہ اخراجات۔ ادھار کی سیل بھی منافع میں شمار ہے، مگر وصول شدہ رقم میں نہیں۔</p>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">F</div><div><h1>Fragrance Book</h1><p>Personal Perfume Business Manager</p></div></div>
+ <div class="topTag">PRIVATE BUSINESS RECORD</div>
+</header>
+<section class="stats">
+ <div class="stat"><div class="label">Cash Sales</div><strong id="kSales">Rs 0</strong><small>Paid transactions</small></div>
+ <div class="stat"><div class="label">Gross Profit</div><strong id="kGross" class="green">Rs 0</strong><small>Sales + credit profit</small></div>
+ <div class="stat"><div class="label">Outstanding Credit</div><strong id="kCredit" class="blue">Rs 0</strong><small>Amount still receivable</small></div>
+ <div class="stat"><div class="label">Net Profit</div><strong id="kNet">Rs 0</strong><small>After recorded expenses</small></div>
 </section>
-
-<section id="sale" class="panel">
-<div class="formbox">
-<h2>نئی پرفیوم سیل درج کریں</h2>
-<label>تاریخ</label><input id="sale-date" type="date">
-<label>پرفیوم کا نام</label><input id="perfume" placeholder="مثلاً Sauvage">
-<label>کس کو دیا؟ (گاہک کا نام)</label><input id="customer" placeholder="گاہک کا نام">
-<div class="row">
-<div><label>تعداد</label><input id="qty" type="number" min="1" value="1"></div>
-<div><label>فی عدد لاگت (روپے)</label><input id="cost" type="number" min="0" placeholder="800"></div>
-</div>
-<div class="row">
-<div><label>فی عدد سیل قیمت (روپے)</label><input id="price" type="number" min="0" placeholder="1500"></div>
-<div><label>ابھی وصول رقم (روپے)</label><input id="received" type="number" min="0" placeholder="0"></div>
-</div>
-<label>نوٹ (اختیاری)</label><textarea id="sale-note" rows="2" placeholder="کوئی اضافی بات"></textarea>
-<div class="card" style="margin:12px 0 0;background:#f5faf6">
-<div class="row"><span class="muted">کل سیل</span><b id="preview-sales">Rs 0</b></div>
-<div class="row"><span class="muted">کل لاگت</span><b id="preview-cost">Rs 0</b></div>
-<div class="row"><span class="muted">منافع</span><b id="preview-profit">Rs 0</b></div>
-<div class="row"><span class="muted">باقی ادھار</span><b id="preview-due">Rs 0</b></div>
-</div>
-<button class="primary" id="save-sale">سیل محفوظ کریں</button>
-</div>
+<nav class="nav">
+ <button class="active" data-tab="dashboard">Dashboard</button><button data-tab="sales">Sales</button><button data-tab="credit">Credit Book</button><button data-tab="expenses">Expenses</button><button data-tab="reports">Reports & Backup</button>
+</nav>
+<section id="dashboard" class="view">
+ <div class="panel"><div class="panelHead"><div><h2>Business Overview</h2><div class="sub">Your complete business snapshot</div></div><span class="pill" id="todayLabel"></span></div>
+  <div class="grid">
+   <div class="field"><label>Quick note</label><input id="quickNote" placeholder="Optional reminder for today"></div>
+   <div class="field"><label>Data status</label><input value="Saved on this device" readonly></div>
+  </div>
+ </div>
+ <div class="panel"><div class="panelHead"><div><h2>Recent Activity</h2><div class="sub">Latest sales and credit entries</div></div></div><div id="recent" class="list"></div></div>
 </section>
-
-<section id="history" class="panel">
-<div class="formbox"><h2>تمام سیلز</h2><input id="search" placeholder="پرفیوم یا گاہک تلاش کریں..."><div id="sales-list"></div></div>
+<section id="sales" class="view hidden">
+ <div class="panel"><div class="panelHead"><div><h2 id="saleFormTitle">Add New Sale</h2><div class="sub">Record a completed, paid perfume sale</div></div></div>
+ <form id="saleForm"><div class="grid">
+  <div class="field"><label>Date</label><input id="sDate" type="date" required></div><div class="field"><label>Perfume Name</label><input id="sPerfume" placeholder="e.g. Dior Sauvage" required></div>
+  <div class="field"><label>Customer Name</label><input id="sCustomer" placeholder="Customer name" required></div><div class="field"><label>Sale Price (Rs)</label><input id="sPrice" type="number" min="0" step=".01" placeholder="0" required></div>
+  <div class="field"><label>Purchase Cost (Rs)</label><input id="sCost" type="number" min="0" step=".01" placeholder="0" required></div><div class="field"><label>Additional Cost (Rs)</label><input id="sExtra" type="number" min="0" step=".01" placeholder="0"></div>
+  <div class="calc wide"><div><span>Total Cost</span><b id="sTotal">Rs 0</b></div><div><span>Profit</span><b id="sProfit" class="green">Rs 0</b></div></div>
+ </div><div class="btnRow"><button class="btn primary" id="sSubmit">Save Sale</button><button class="btn soft hidden" type="button" id="sCancel">Cancel Edit</button></div></form></div>
+ <div class="panel"><div class="panelHead"><div><h2>Sales History</h2><div class="sub">All paid sales records</div></div><span class="pill" id="salesCount">0 records</span></div><div id="salesList" class="list"></div></div>
 </section>
-
-<section id="credit" class="panel">
-<div class="formbox"><h2>ادھار کی تفصیل</h2><div id="credit-list"></div></div>
-<div class="formbox"><h2>ادھار کی رقم وصول کریں</h2>
-<label>سیل منتخب کریں</label><select id="payment-sale"></select>
-<label>وصول شدہ رقم</label><input id="payment-amount" type="number" min="1" placeholder="رقم درج کریں">
-<button class="primary" id="add-payment">وصولی محفوظ کریں</button>
+<section id="credit" class="view hidden">
+ <div class="panel"><div class="panelHead"><div><h2 id="creditFormTitle">Add Credit Sale</h2><div class="sub">Track credit given to customers and payments received</div></div></div>
+ <form id="creditForm"><div class="grid">
+  <div class="field"><label>Date</label><input id="cDate" type="date" required></div><div class="field"><label>Perfume Name</label><input id="cPerfume" placeholder="Perfume name" required></div>
+  <div class="field"><label>Customer Name</label><input id="cCustomer" placeholder="Customer name" required></div><div class="field"><label>Total Credit Price (Rs)</label><input id="cPrice" type="number" min="0" step=".01" placeholder="0" required></div>
+  <div class="field"><label>Purchase Cost (Rs)</label><input id="cCost" type="number" min="0" step=".01" placeholder="0" required></div><div class="field"><label>Additional Cost (Rs)</label><input id="cExtra" type="number" min="0" step=".01" placeholder="0"></div>
+  <div class="field"><label>Payment Received (Rs)</label><input id="cReceived" type="number" min="0" step=".01" value="0"></div>
+  <div class="calc wide"><div><span>Total Cost</span><b id="cTotal">Rs 0</b></div><div><span>Profit</span><b id="cProfit" class="green">Rs 0</b></div><div><span>Balance Due</span><b id="cBalance" class="blue">Rs 0</b></div></div>
+ </div><div class="btnRow"><button class="btn primary" id="cSubmit">Save Credit</button><button class="btn soft hidden" type="button" id="cCancel">Cancel Edit</button></div></form></div>
+ <div class="panel"><div class="panelHead"><div><h2>Credit Ledger</h2><div class="sub">Customer balances and credit profit</div></div><span class="pill" id="creditCount">0 records</span></div><div id="creditList" class="list"></div></div>
+</section>
+<section id="expenses" class="view hidden">
+ <div class="panel"><div class="panelHead"><div><h2 id="expenseFormTitle">Add Business Expense</h2><div class="sub">Record packaging, delivery, travel and other costs</div></div></div>
+ <form id="expenseForm"><div class="grid"><div class="field"><label>Date</label><input id="eDate" type="date" required></div><div class="field"><label>Expense Category</label><input id="eCategory" placeholder="e.g. Packaging" required></div><div class="field"><label>Description</label><input id="eDescription" placeholder="Optional details"></div><div class="field"><label>Amount (Rs)</label><input id="eAmount" type="number" min="0" step=".01" required></div></div><div class="btnRow"><button class="btn primary" id="eSubmit">Save Expense</button><button class="btn soft hidden" type="button" id="eCancel">Cancel Edit</button></div></form></div>
+ <div class="panel"><div class="panelHead"><div><h2>Expense History</h2><div class="sub">Expenses are deducted from gross profit for net profit</div></div></div><div id="expenseList" class="list"></div></div>
+</section>
+<section id="reports" class="view hidden">
+ <div class="panel"><h2>Reports Summary</h2><div class="sub">All-time totals based on saved records</div><div class="tableWrap"><table><tbody id="reportRows"></tbody></table></div></div>
+ <div class="panel"><h2>Backup & Restore</h2><div class="sub">Keep a copy of your records. Restore it if you change or reset your phone.</div><div class="tools" style="margin-top:14px"><button class="btn primary" id="exportBtn">Export Backup</button><label class="btn soft" for="importFile">Import Backup</label><input class="hidden" id="importFile" type="file" accept="application/json"></div><p class="sub">Your records are stored locally on this device. Do not clear browser/app storage without making a backup.</p></div>
+</section>
+<div class="foot">FRAGRANCE BOOK • Personal use • Your data stays on this device</div>
 </div>
-</section>
-
-<section id="expense" class="panel">
-<div class="formbox"><h2>نیا خرچہ درج کریں</h2>
-<label>تاریخ</label><input id="expense-date" type="date">
-<label>خرچے کی تفصیل</label><input id="expense-name" placeholder="مثلاً پیکنگ، ڈیلیوری">
-<label>رقم (روپے)</label><input id="expense-amount" type="number" min="1" placeholder="500">
-<button class="primary" id="save-expense">خرچہ محفوظ کریں</button>
-</div>
-<div class="formbox"><h2>اخراجات کا ریکارڈ</h2><div id="expense-list"></div></div>
-</section>
-
-<section id="settings" class="panel">
-<div class="formbox"><h2>ڈیٹا بیک اپ</h2><p class="note">اپنا ریکارڈ محفوظ رکھنے کے لیے وقتاً فوقتاً بیک اپ ڈاؤن لوڈ کریں۔ نیا موبائل لینے یا براؤزر کا ڈیٹا صاف کرنے سے پہلے بیک اپ ضرور بنائیں۔</p>
-<div class="tools"><button class="secondary" id="export">بیک اپ ڈاؤن لوڈ کریں</button><button class="secondary" id="csv">سیلز Excel/CSV میں</button></div>
-<label>پرانا بیک اپ واپس لائیں (JSON فائل)</label><input type="file" id="import-file" accept=".json,application/json">
-<button class="primary" id="import">بیک اپ بحال کریں</button>
-<p class="note">ڈیٹا اسی موبائل اور اسی براؤزر میں محفوظ رہتا ہے۔ اسے کسی آن لائن اکاؤنٹ میں خودکار طور پر محفوظ نہیں کیا جاتا۔</p>
-</div>
-</section>
-</main>
 <script>
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
-let db=JSON.parse(localStorage.getItem('fragranceBookData')||'{"sales":[],"expenses":[]}');
-function save(){localStorage.setItem('fragranceBookData',JSON.stringify(db));render()}
-function n(v){return Math.max(0,Number(v)||0)}
-function money(v){return 'Rs '+Math.round(v).toLocaleString('en-PK')}
-function totals(s){let sales=s.qty*s.price,cost=s.qty*s.cost,profit=sales-cost,due=sales-s.received;return {sales,cost,profit,due,real: sales?profit*Math.min(s.received,sales)/sales:0}}
-function render(){
- let t=db.sales.reduce((a,s)=>{let x=totals(s);a.sales+=x.sales;a.cost+=x.cost;a.paid+=s.received;a.profit+=x.profit;a.due+=x.due;a.real+=x.real;return a},{sales:0,cost:0,paid:0,profit:0,due:0,real:0});
- let exp=db.expenses.reduce((a,e)=>a+e.amount,0);
- $('s-sales').textContent=money(t.sales);$('s-paid').textContent=money(t.paid);$('s-cost').textContent=money(t.cost);$('s-profit').textContent=money(t.profit);$('s-due').textContent=money(t.due);$('s-exp').textContent=money(exp);$('s-real').textContent=money(t.real);$('s-net').textContent=money(t.profit-exp);
- let q=($('search').value||'').toLowerCase();
- $('sales-list').innerHTML=db.sales.slice().reverse().filter(s=>(s.perfume+' '+s.customer).toLowerCase().includes(q)).map(s=>{let x=totals(s);return `<div class="item"><div class="itemtop"><b>${esc(s.perfume)} × ${s.qty}</b><span class="amount">${money(x.sales)}</span></div><div class="muted">${s.date} · گاہک: ${esc(s.customer||'نام درج نہیں')}<br>لاگت: ${money(x.cost)} · منافع: ${money(x.profit)}<br>وصول: ${money(s.received)} · بقایا: ${money(x.due)} ${x.due>0?'<span class="pill">ادھار باقی</span>':'<span class="pill">ادا شدہ</span>'}</div><div class="tools"><button class="secondary" onclick="editSale('${s.id}')">ترمیم</button><button class="danger" onclick="delSale('${s.id}')">حذف</button></div></div>`}).join('')||'<div class="empty">ابھی کوئی سیل درج نہیں</div>';
- $('credit-list').innerHTML=db.sales.filter(s=>totals(s).due>0).map(s=>{let x=totals(s);return `<div class="item"><b>${esc(s.customer||'نام درج نہیں')} — ${esc(s.perfume)}</b><div class="muted">${s.date} · کل: ${money(x.sales)} · وصول: ${money(s.received)}<br><b>باقی: ${money(x.due)}</b></div></div>`}).join('')||'<div class="empty">کوئی ادھار باقی نہیں</div>';
- $('payment-sale').innerHTML=db.sales.filter(s=>totals(s).due>0).map(s=>`<option value="${s.id}">${esc(s.customer||'گاہک')} — ${esc(s.perfume)} — باقی ${money(totals(s).due)}</option>`).join('')||'<option value="">کوئی بقایا نہیں</option>';
- $('expense-list').innerHTML=db.expenses.slice().reverse().map(e=>`<div class="item"><div class="itemtop"><b>${esc(e.name)}</b><span class="amount">${money(e.amount)}</span></div><div class="muted">${e.date}</div><button class="danger" onclick="delExpense('${e.id}')">حذف</button></div>`).join('')||'<div class="empty">ابھی کوئی خرچہ درج نہیں</div>';
-}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function preview(){let qty=Math.max(1,n($('qty').value)),cost=n($('cost').value)*qty, sales=n($('price').value)*qty, rec=n($('received').value);$('preview-sales').textContent=money(sales);$('preview-cost').textContent=money(cost);$('preview-profit').textContent=money(sales-cost);$('preview-due').textContent=money(Math.max(0,sales-rec))}
-['qty','cost','price','received'].forEach(id=>$(id).addEventListener('input',preview));
-$('sale-date').value=today();$('expense-date').value=today();
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()});
-$('save-sale').onclick=()=>{let qty=Math.max(1,n($('qty').value)),cost=n($('cost').value),price=n($('price').value),received=n($('received').value);if(!$('perfume').value.trim()||price<=0){alert('پرفیوم کا نام اور درست سیل قیمت درج کریں۔');return}if(received>qty*price){alert('وصول شدہ رقم کل سیل سے زیادہ نہیں ہو سکتی۔');return}db.sales.push({id:Date.now().toString(),date:$('sale-date').value||today(),perfume:$('perfume').value.trim(),customer:$('customer').value.trim(),qty,cost,price,received,note:$('sale-note').value});['perfume','customer','cost','price','received','sale-note'].forEach(id=>$(id).value='');$('qty').value=1;$('sale-date').value=today();preview();save();alert('سیل محفوظ ہو گئی۔')};
-window.delSale=id=>{if(confirm('کیا یہ سیل اور اس کا حساب حذف کرنا چاہتے ہیں؟')){db.sales=db.sales.filter(s=>s.id!==id);save()}};
-window.editSale=id=>{let s=db.sales.find(x=>x.id===id);if(!s)return;let p=prompt('نئی سیل قیمت فی عدد درج کریں:',s.price);if(p===null)return;let c=prompt('نئی لاگت فی عدد درج کریں:',s.cost);if(c===null)return;let r=prompt('اب تک وصول شدہ کل رقم درج کریں:',s.received);if(r===null)return;if(n(r)>s.qty*n(p)){alert('وصولی کل سیل سے زیادہ نہیں ہو سکتی۔');return}s.price=n(p);s.cost=n(c);s.received=n(r);save()};
-$('search').oninput=render;
-$('add-payment').onclick=()=>{let s=db.sales.find(x=>x.id===$('payment-sale').value),v=n($('payment-amount').value);if(!s||v<=0){alert('سیل منتخب کریں اور رقم درج کریں۔');return}let due=totals(s).due;if(v>due){alert('یہ رقم بقایا رقم سے زیادہ ہے۔');return}s.received+=v;$('payment-amount').value='';save();alert('وصولی محفوظ ہو گئی۔')};
-$('save-expense').onclick=()=>{let name=$('expense-name').value.trim(),amount=n($('expense-amount').value);if(!name||amount<=0){alert('خرچے کی تفصیل اور رقم درج کریں۔');return}db.expenses.push({id:Date.now().toString(),date:$('expense-date').value||today(),name,amount});$('expense-name').value='';$('expense-amount').value='';save()};
-window.delExpense=id=>{if(confirm('یہ خرچہ حذف کریں؟')){db.expenses=db.expenses.filter(e=>e.id!==id);save()}};
-$('export').onclick=()=>download('fragrance-book-backup.json',JSON.stringify(db,null,2),'application/json');
-$('csv').onclick=()=>{let rows=[['Date','Perfume','Customer','Qty','Unit Cost','Unit Price','Total Sale','Total Cost','Profit','Received','Due'],...db.sales.map(s=>{let t=totals(s);return [s.date,s.perfume,s.customer,s.qty,s.cost,s.price,t.sales,t.cost,t.profit,s.received,t.due]})];download('fragrance-book-sales.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
-function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-$('import').onclick=()=>{let f=$('import-file').files[0];if(!f){alert('پہلے بیک اپ فائل منتخب کریں۔');return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.sales)||!Array.isArray(d.expenses))throw 0;if(confirm('موجودہ ریکارڈ کی جگہ بیک اپ کا ریکارڈ بحال کریں؟')){db=d;save();alert('بیک اپ بحال ہو گیا۔')}}catch(e){alert('یہ درست بیک اپ فائل نہیں ہے۔')}};r.readAsText(f)};
-render();preview();
-</script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(err => console.log('Offline setup:', err));
-  });
-}
+const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10);
+const KEY='fragrance_book_v2';
+let db=load(),editing={sales:null,credit:null,expenses:null};
+function load(){try{return Object.assign({sales:[],credit:[],expenses:[]},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return {sales:[],credit:[],expenses:[]}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function num(id){return Number($(id).value)||0}
+function fmt(v){return 'Rs '+(Number(v)||0).toLocaleString('en-PK',{maximumFractionDigits:2})}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sum(a,f){return a.reduce((t,x)=>t+(Number(x[f])||0),0)}
+function costCalc(p){let cost=num(p+'Cost')+num(p+'Extra'),price=num(p+'Price'),profit=price-cost,received=p==='c'?num('cReceived'):price,balance=p==='c'?Math.max(0,price-received):0;$(p+'Total').textContent=fmt(cost);$(p+'Profit').textContent=fmt(profit);if(p==='c')$('cBalance').textContent=fmt(balance)}
+['s','c'].forEach(p=>['Price','Cost','Extra',...(p==='c'?['Received']:[])].forEach(k=>$(p+k).addEventListener('input',()=>costCalc(p))));
+function setTab(t){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==t));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===t))}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function initDate(){['sDate','cDate','eDate'].forEach(x=>$(x).value=today())}initDate();
+function resetForm(type){let map={sales:['sDate','sPerfume','sCustomer','sPrice','sCost','sExtra'],credit:['cDate','cPerfume','cCustomer','cPrice','cCost','cExtra','cReceived'],expenses:['eDate','eCategory','eDescription','eAmount']};map[type].forEach(id=>$(id).value=id.endsWith('Date')?today():(id==='cReceived'?'0':''));editing[type]=null;let prefix={sales:'s',credit:'c',expenses:'e'}[type];$(prefix+'Cancel').classList.add('hidden');$(prefix+'Submit').textContent=type==='sales'?'Save Sale':type==='credit'?'Save Credit':'Save Expense';$(type==='sales'?'saleFormTitle':type==='credit'?'creditFormTitle':'expenseFormTitle').textContent=type==='sales'?'Add New Sale':type==='credit'?'Add Credit Sale':'Add Business Expense';if(type!=='expenses')costCalc(prefix)}
+$('saleForm').onsubmit=e=>{e.preventDefault();let x={id:editing.sales||Date.now(),date:$('sDate').value,perfume:$('sPerfume').value.trim(),customer:$('sCustomer').value.trim(),price:num('sPrice'),cost:num('sCost')+num('sExtra'),profit:num('sPrice')-num('sCost')-num('sExtra')};if(editing.sales)db.sales=db.sales.map(a=>a.id===editing.sales?x:a);else db.sales.unshift(x);resetForm('sales');persist()};
+$('creditForm').onsubmit=e=>{e.preventDefault();let price=num('cPrice'),received=num('cReceived');if(received>price){alert('Payment received cannot be greater than the credit price.');return}let x={id:editing.credit||Date.now(),date:$('cDate').value,perfume:$('cPerfume').value.trim(),customer:$('cCustomer').value.trim(),price,cost:num('cCost')+num('cExtra'),profit:price-num('cCost')-num('cExtra'),received};if(editing.credit)db.credit=db.credit.map(a=>a.id===editing.credit?x:a);else db.credit.unshift(x);resetForm('credit');persist()};
+$('expenseForm').onsubmit=e=>{e.preventDefault();let x={id:editing.expenses||Date.now(),date:$('eDate').value,category:$('eCategory').value.trim(),description:$('eDescription').value.trim(),amount:num('eAmount')};if(editing.expenses)db.expenses=db.expenses.map(a=>a.id===editing.expenses?x:a);else db.expenses.unshift(x);resetForm('expenses');persist()};
+function edit(type,id){let x=db[type].find(a=>a.id===id);if(!x)return;editing[type]=id;let prefix={sales:'s',credit:'c',expenses:'e'}[type];let vals=type==='sales'?[x.date,x.perfume,x.customer,x.price,x.cost,0]:type==='credit'?[x.date,x.perfume,x.customer,x.price,x.cost,0,x.received]:[x.date,x.category,x.description,x.amount];let ids=type==='sales'?['sDate','sPerfume','sCustomer','sPrice','sCost','sExtra']:type==='credit'?['cDate','cPerfume','cCustomer','cPrice','cCost','cExtra','cReceived']:['eDate','eCategory','eDescription','eAmount'];ids.forEach((k,i)=>$(k).value=vals[i]);$(prefix+'Cancel').classList.remove('hidden');$(prefix+'Submit').textContent='Update Record';$(type==='sales'?'saleFormTitle':type==='credit'?'creditFormTitle':'expenseFormTitle').textContent='Edit Record';if(type!=='expenses')costCalc(prefix);setTab(type)}
+function remove(type,id){if(!confirm('Delete this record permanently?'))return;db[type]=db[type].filter(x=>x.id!==id);persist()}
+['sales','credit','expenses'].forEach(t=>{let p={sales:'s',credit:'c',expenses:'e'}[t];$(p+'Cancel').onclick=()=>resetForm(t)});
+function recordCard(x,type){let title=type==='expenses'?x.category:x.perfume,sub=type==='expenses'?x.description:'Customer: '+x.customer;let numbers=type==='expenses'?`<span>Amount <b>${fmt(x.amount)}</b></span>`:`<span>${type==='credit'?'Credit':'Sale'} <b>${fmt(x.price)}</b></span><span>Cost <b>${fmt(x.cost)}</b></span><span>Profit <b class="green">${fmt(x.profit)}</b></span>${type==='credit'?`<span>Received <b>${fmt(x.received)}</b></span><span>Due <b class="blue">${fmt(Math.max(0,x.price-x.received))}</b></span>`:''}`;return `<article class="record"><div class="recordTop"><div><div class="recordTitle">${esc(title)}</div><div class="recordMeta">${esc(sub||'—')} · ${esc(x.date)}</div></div><div class="recordActions"><button class="btn soft" onclick="edit('${type}',${x.id})">Edit</button><button class="btn danger" onclick="remove('${type}',${x.id})">Delete</button></div></div><div class="recordNumbers">${numbers}</div></article>`}
+function render(){let gross=sum(db.sales,'profit')+sum(db.credit,'profit'),expenses=sum(db.expenses,'amount'),creditDue=db.credit.reduce((a,x)=>a+Math.max(0,x.price-x.received),0);$('kSales').textContent=fmt(sum(db.sales,'price'));$('kGross').textContent=fmt(gross);$('kCredit').textContent=fmt(creditDue);$('kNet').textContent=fmt(gross-expenses);$('salesList').innerHTML=db.sales.length?db.sales.map(x=>recordCard(x,'sales')).join(''):'<div class="empty">No sales recorded yet.</div>';$('creditList').innerHTML=db.credit.length?db.credit.map(x=>recordCard(x,'credit')).join(''):'<div class="empty">No credit records yet.</div>';$('expenseList').innerHTML=db.expenses.length?db.expenses.map(x=>recordCard(x,'expenses')).join(''):'<div class="empty">No expenses recorded yet.</div>';$('salesCount').textContent=db.sales.length+' records';$('creditCount').textContent=db.credit.length+' records';$('recent').innerHTML=[...db.sales.map(x=>({...x,kind:'Sale'})),...db.credit.map(x=>({...x,kind:'Credit'}))].sort((a,b)=>b.id-a.id).slice(0,5).map(x=>`<div class="record"><div class="recordTop"><div><b>${esc(x.perfume)}</b><div class="recordMeta">${esc(x.customer)} · ${esc(x.date)}</div></div><div><span class="pill">${x.kind}</span><div style="font-weight:750;margin-top:7px">${fmt(x.price)}</div></div></div><div class="recordMeta">Profit: <b class="green">${fmt(x.profit)}</b></div></div>`).join('')||'<div class="empty">Your latest transactions will appear here.</div>';$('reportRows').innerHTML=[['Cash sales',fmt(sum(db.sales,'price'))],['Credit issued',fmt(sum(db.credit,'price'))],['Credit received',fmt(sum(db.credit,'received'))],['Outstanding credit',fmt(creditDue)],['Gross profit',fmt(gross)],['Business expenses',fmt(expenses)],['Net profit',fmt(gross-expenses)],['Total records',db.sales.length+db.credit.length+db.expenses.length]].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}
+$('todayLabel').textContent=new Date().toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'});
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fragrance-book-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.sales)||!Array.isArray(d.credit)||!Array.isArray(d.expenses))throw 0;if(!confirm('Replace the current records with this backup?'))return;db=d;persist();alert('Backup restored successfully.')}catch{alert('Invalid backup file.')}e.target.value=''};r.readAsText(f)};
+render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 </script>
 </body></html>
